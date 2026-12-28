@@ -115,8 +115,8 @@ block), so reduced motion turns them off (colors still change).
   name, rows and stages). Alvin didn't like it. IBM Plex Mono went with it; there is no
   mono font on the site.
 - An About section. "If they want to know more, they should meet me."
-- Any mention of Crackd (his past internship). It lives on his resume only; the site is a
-  fresh chapter.
+- Any mention of Crackd (his past internship). It's no longer on the resume either, and
+  still shouldn't be mentioned on the site; the site is a fresh chapter.
 - "Class of 3T0".
 - A featured "demo" video box for VSCS (there's no demo yet; the stage track replaced it).
 
@@ -208,8 +208,9 @@ the site until they run on real data.
   Vercel). It's already attached to `site-vl7g`; after buying, point its nameservers at
   `ns1.vercel-dns.com` / `ns2.vercel-dns.com` (automatic if bought through Vercel) and
   change the VSCS webhook URL to `https://alvinkalaivannan.com/api/revalidate`.
-- Resume: `public/resume.pdf` updated 2026-11-18 (ADR bullets, UofT email, site link, phone
-  number left out on purpose). Its header links alvinkalaivannan.vercel.app; switch to .com
+- Resume: `public/resume.pdf` updated 2026-12-28: Crackd removed, Konnect added, graduation
+  Apr. 2031 (still ADR bullets, UofT email, site link, phone number left out on purpose).
+  Its header links alvinkalaivannan.vercel.app; switch to .com
   once the domain is bought.
 - Apiary AI was removed from the site on 2026-11-18: discontinued (goals moved to CV) and
   off the resume. Don't re-add it or show a "Discontinued" status.
