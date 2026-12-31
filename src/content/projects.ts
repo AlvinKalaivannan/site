@@ -31,9 +31,10 @@ export const projects: Project[] = [
     year: "2026",
     description: "Measures running joint angles from video within 3.4° of motion capture.",
     stack: ["Python", "PyTorch", "AthleticsPose", "MoVi", "Google Colab"],
-    status: { label: "Building demo", state: "active" },
+    status: { label: "Demo built", state: "done" },
     repo: { owner: "AlvinKalaivannan", repo: "Overstride_V2" },
     href: "https://github.com/AlvinKalaivannan/Overstride_V2",
+    demoVideoId: "5af0mqYFZwc",
   },
   {
     slug: "bananamov",

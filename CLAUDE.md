@@ -40,7 +40,7 @@ fonts down to the tokens below.
 | All copy and links | `src/content/projects.ts` (`site`, `projects`) |
 | Types | `src/lib/types.ts` |
 | Tokens (light + dark, status colors) | `src/app/globals.css` |
-| Components | `src/components/` (`boxes.tsx`, `project-row.tsx`, `stage-track.tsx`, `site-chrome.tsx`) |
+| Components | `src/components/` (`boxes.tsx`, `project-row.tsx`, `demo-video.tsx`, `stage-track.tsx`, `site-chrome.tsx`) |
 | Live GitHub data | `src/lib/github.ts` |
 | Webhook endpoint | `src/app/api/revalidate/route.ts` |
 | Fonts (self-hosted, SIL OFL) | `src/app/fonts/` |
@@ -144,9 +144,11 @@ Order: nav, hero, What I'm building, Where VSCS is now, Get in touch, footer.
 - **Projects** (newest first; status box next to the name):
   - VSCS (Vehicle Scanning Collision System), Building, 2026: "Segments a scanned vehicle
     into its parts and scores collision risk for each one." Python, PyTorch, OpenCV.
-  - Overstride, Building demo (active), 2026: "Measures running joint angles from video
+  - Overstride, Demo built (done), 2026: "Measures running joint angles from video
     within 3.4° of motion capture." Python, PyTorch, AthleticsPose, MoVi, Google Colab.
-    Ongoing: an offline per-runner demo with a per-joint error budget. Injury-risk
+    The offline demo is built; its 4-minute video (YouTube `5af0mqYFZwc`) plays inside the
+    row from a "Watch demo" button (`demoVideoId` in `projects.ts`). Nothing loads from
+    YouTube until it's clicked. Live streaming is deferred, so not "Complete". Injury-risk
     screening was ruled out (failed all 60 pre-registered tests), so no injury-detection
     or AUC claims on the site.
   - BananaMOV, Complete, 2026: "Generates royalty-free music for any video using a VLM

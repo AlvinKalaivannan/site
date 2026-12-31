@@ -1,5 +1,6 @@
 import type { Project } from "@/lib/types";
 import { StackChips, StatusBox } from "@/components/boxes";
+import { DemoVideo } from "@/components/demo-video";
 
 export function ProjectRow({ project }: { project: Project }) {
   const title = project.fullName ? `${project.name} (${project.fullName})` : project.name;
@@ -35,6 +36,7 @@ export function ProjectRow({ project }: { project: Project }) {
       ) : (
         <div className="group">{body}</div>
       )}
+      {project.demoVideoId && <DemoVideo youtubeId={project.demoVideoId} title={`${project.name} demo`} />}
     </li>
   );
 }

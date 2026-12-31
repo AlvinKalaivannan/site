@@ -29,6 +29,8 @@ export type Project = {
   status: Status;
   repo?: RepoRef;
   href?: string;
+  /** YouTube video ID. Adds a "Watch demo" button that plays it inside the row. */
+  demoVideoId?: string;
   /** The featured project gets the locked detection frame and the stage track. */
   featured?: boolean;
   stages?: Stage[];
