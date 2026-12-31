@@ -144,7 +144,9 @@ just show the content. The pages are at their limit: don't add more motion.
 
 Home order: nav, hero, What I'm building, Where VSCS is now, Get in touch, footer.
 
-- **Nav:** Work, Contact, Resume ↗, in button type, in the top right corner. No AK mark.
+- **Nav:** Work, Contact, Resume ↗, in button type, in the top right corner. AK logo
+  (`logo.tsx`, Alvin's own design) top left, linking home. The browser tab uses the same logo on a
+  dark tile (`src/app/icon.svg`, `favicon.ico`).
 - **Hero:** "Alvin Kalaivannan" with his headshot (`public/alvin.jpg`, `site.photo`) in a circle on
   the right, sized in em so it scales with the name. Line: "Computer Engineering at UofT. Building CV and ML
   systems that flag risk before it turns into damage." Buttons: Email me, Resume ↗.

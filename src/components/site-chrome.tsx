@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { SiDevpost } from "react-icons/si";
 import { PinnedHeading } from "@/components/section-heading";
+import { Logo } from "@/components/logo";
 import { site } from "@/content/projects";
 
 const container = "mx-auto max-w-[1080px] px-4 md:px-12";
@@ -17,8 +18,11 @@ const navLink =
 export function SiteNav() {
   return (
     <nav aria-label="Main" className="border-b border-line">
-      {/* Full width, so Resume sits in the corner of the screen. */}
+      {/* Full width, so the logo and Resume sit in the corners of the screen. */}
       <div className="flex h-16 items-center justify-end gap-6 px-4 md:gap-8 md:px-6">
+        <Link href="/" aria-label="Alvin Kalaivannan, home" className="mr-auto flex h-11 items-center text-ink">
+          <Logo />
+        </Link>
         <Link href="/#work" className={navLink}>Work</Link>
         <Link href="/#contact" className={navLink}>Contact</Link>
         <a href={site.resume} className={navLink} target="_blank" rel="noreferrer">
