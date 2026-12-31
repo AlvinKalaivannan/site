@@ -2,55 +2,28 @@
 
 /* ak system tokens. Source of truth: the ak system design system (tokens.json). */
 :root {
-  --paper: #edf0f3;
-  --paper-raised: #f8f9fb;
-  --line: #d5dae0;
-  --line-strong: #7d8692;
-  --ink: #0e1726;
-  --ink-muted: #4e5968;
-  --signal: #d81b60;
-  --on-signal: #ffffff;
-  --signal-ink: #a8124c;
-  --signal-wash: #fbe3ec;
-  --ok: #177345;
+  --paper: #0b111b;
+  --paper-raised: #131b27;
+  --line: #222c3a;
+  --line-strong: #5f6b7b;
+  --ink: #e8edf3;
+  --ink-muted: #9aa6b5;
+  --signal: #ff5c8f;
+  --on-signal: #0b111b;
+  --signal-ink: #ff8fb1;
+  --signal-wash: #3a0f1f;
+  --ok: #4cc68a;
 
-  --status-active-bg: #fbe3ec;
-  --status-active-fg: #a8124c;
-  --status-partial-bg: #e1eaf8;
-  --status-partial-fg: #1d4f9e;
-  --status-waiting-bg: #e3e7ec;
-  --status-waiting-fg: #3d4756;
-  --status-done-bg: #ddf0e4;
-  --status-done-fg: #12603a;
+  --status-active-bg: #3a0f1f;
+  --status-active-fg: #ff8fb1;
+  --status-partial-bg: #14284a;
+  --status-partial-fg: #9cc0ff;
+  --status-waiting-bg: #222c3a;
+  --status-waiting-fg: #b4bfcc;
+  --status-done-bg: #0f3220;
+  --status-done-fg: #7fdca6;
 
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0b111b;
-    --paper-raised: #131b27;
-    --line: #222c3a;
-    --line-strong: #5f6b7b;
-    --ink: #e8edf3;
-    --ink-muted: #9aa6b5;
-    --signal: #ff5c8f;
-    --on-signal: #0b111b;
-    --signal-ink: #ff8fb1;
-    --signal-wash: #3a0f1f;
-    --ok: #4cc68a;
-
-    --status-active-bg: #3a0f1f;
-    --status-active-fg: #ff8fb1;
-    --status-partial-bg: #14284a;
-    --status-partial-fg: #9cc0ff;
-    --status-waiting-bg: #222c3a;
-    --status-waiting-fg: #b4bfcc;
-    --status-done-bg: #0f3220;
-    --status-done-fg: #7fdca6;
-
-    color-scheme: dark;
-  }
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -92,13 +65,60 @@ body {
   outline-offset: 2px;
 }
 
-/* Rise: content eases up 12px and fades in. Hero on load; everything else as it scrolls
-   into view. No JS, so browsers without scroll timelines (or with reduced motion) just
+/* Motion. Page intros fade in on load. On the home page the hero then holds still and fades as the
+   next section slides up over it. Below that, content rises 56px as it scrolls into
+   view. No JS, so browsers without scroll timelines (or with reduced motion) just
    show the content. */
 @keyframes ak-rise {
   from {
     opacity: 0;
-    translate: 0 12px;
+    translate: 0 var(--rise, 12px);
+  }
+}
+
+@keyframes ak-slide {
+  from {
+    opacity: 0;
+    translate: 160px 0;
+  }
+}
+
+@keyframes ak-hold {
+  to {
+    opacity: 0;
+    /* Its full height over its full exit, so it holds still while it's covered. */
+    translate: 0 100%;
+  }
+}
+
+/* Text that fills with a softened raspberry from left to right, behind a feathered edge. Inline, so a wrapped heading fills one
+   line after the other. --fill runs from 0 to 1 and is set by ScrollProgress. */
+.ak-fill {
+  color: transparent;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--signal) 55%, var(--ink)) calc(var(--fill, 0) * 140% - 40%),
+    var(--ink) calc(var(--fill, 0) * 140%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+/* Steps of a finished project. Each takes an equal share of its section's --fill: the circle
+   fills first, then the line down to the next one. */
+.ak-step {
+  --step: clamp(0, var(--fill, 0) * var(--steps) - var(--i), 1);
+}
+.ak-step-circle {
+  clip-path: inset(0 0 calc(100% - clamp(0, var(--step) * 2.5, 1) * 100%) 0);
+}
+.ak-step-line {
+  transform-origin: top;
+  transform: scaleY(clamp(0, (var(--step) - 0.4) / 0.6, 1));
+}
+@media (forced-colors: active) {
+  .ak-fill {
+    color: CanvasText;
+    background: none;
   }
 }
 
@@ -112,12 +132,28 @@ body {
   .ak-intro > :nth-child(3) {
     animation-delay: 120ms;
   }
+  .ak-intro > :nth-child(4) {
+    animation-delay: 180ms;
+  }
 
   @supports (animation-timeline: view()) {
     .ak-reveal {
+      --rise: 56px;
       animation: ak-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 60%;
+      /* Short enough that the last lines of the page still finish above the footer. */
+      animation-range: cover 0px cover 160px;
+    }
+    /* Skill blocks come in from the right, each a little after the one before it. */
+    .ak-slide {
+      animation: ak-slide linear both;
+      animation-timeline: view();
+      animation-range: cover calc(10px + var(--i, 0) * 20px) cover calc(120px + var(--i, 0) * 20px);
+    }
+    .ak-hero {
+      animation: ak-hold linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
     }
   }
 }

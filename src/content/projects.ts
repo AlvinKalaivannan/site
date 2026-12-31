@@ -35,6 +35,7 @@ export const projects: Project[] = [
     repo: { owner: "AlvinKalaivannan", repo: "Overstride_V2" },
     href: "https://github.com/AlvinKalaivannan/Overstride_V2",
     demoVideoId: "5af0mqYFZwc",
+    image: { src: "/projects/overstride.png", alt: "Runner filmed from the side with tracked joints drawn over the body" },
   },
   {
     slug: "bananamov",
@@ -45,6 +46,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Gemini 2.5 Flash", "ElevenLabs"],
     status: { label: "Complete", state: "done" },
     href: "https://github.com/hppddub/jamhacks2026",
+    devpost: "https://devpost.com/software/bananamov",
+    image: { src: "/projects/bananamov.png", alt: "BananaMOV home page with the headline Score your video with AI" },
   },
   {
     slug: "grabby",
@@ -54,6 +57,7 @@ export const projects: Project[] = [
     award: "4th of 60+ teams, Scrapyard Hacks Toronto",
     stack: ["Python", "OpenCV", "MediaPipe", "Arduino", "C++"],
     status: { label: "Complete", state: "done" },
+    href: "https://github.com/RyanRoyc/Grabby",
   },
   {
     slug: "konnect",
@@ -62,17 +66,22 @@ export const projects: Project[] = [
     description: "Android app that notifies nearby users so they can meet up.",
     award: "Best Pitch, United Hacks V5",
     stack: ["Kotlin", "Java", "Android", "Supabase"],
+    devpost: "https://devpost.com/software/konnect-uqfmc3",
     status: { label: "Complete", state: "done" },
   },
 ];
 
 export const site = {
   name: "Alvin Kalaivannan",
+  /** Square photo in public/, e.g. "/alvin.jpg". While empty the hero circle shows initials. */
+  photo: "/alvin.jpg",
   line: "Computer Engineering at UofT. Building CV and ML systems that flag risk before it turns into damage.",
   availability: "Open to summer 2027 internships",
   contactLine: "I'm looking for CV and ML internships for summer 2027. Email is the fastest way to reach me.",
   email: "alvin.kalaivannan@mail.utoronto.ca",
   github: "https://github.com/AlvinKalaivannan",
+  /** Devpost profile URL. While empty the contact link is hidden. */
+  devpost: "https://devpost.com/AlvinKalaivannan",
   linkedin: "https://linkedin.com/in/alvinkalaivannan",
   resume: "/resume.pdf",
 };

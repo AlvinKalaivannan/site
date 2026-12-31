@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Status, StatusState } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -20,11 +21,12 @@ export function StackChip({ children }: { children: string }) {
   return <span className={cn(box, "bg-ink text-paper")}>{children}</span>;
 }
 
-export function StackChips({ stack, className }: { stack: string[]; className?: string }) {
+/** `slide` brings the chips in from the right one by one as they scroll into view. */
+export function StackChips({ stack, className, slide = false }: { stack: string[]; className?: string; slide?: boolean }) {
   return (
     <ul className={cn("flex flex-wrap gap-1.5", className)} aria-label="Stack">
-      {stack.map((tool) => (
-        <li key={tool}>
+      {stack.map((tool, i) => (
+        <li key={tool} className={slide ? "ak-slide" : undefined} style={slide ? ({ "--i": i } as CSSProperties) : undefined}>
           <StackChip>{tool}</StackChip>
         </li>
       ))}

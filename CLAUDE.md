@@ -1,4 +1,4 @@
-# CLAUDE.md: alvinkalaivannan.com
+# CLAUDE.md: alvinkalaivannan.dev
 
 Learning mode: LIGHT
 
@@ -37,10 +37,12 @@ fonts down to the tokens below.
 
 | What | Where |
 | --- | --- |
-| All copy and links | `src/content/projects.ts` (`site`, `projects`) |
+| Home copy, links, project basics | `src/content/projects.ts` (`site`, `projects`) |
+| Project page text | `src/content/project-pages.ts` |
+| Project page template | `src/app/projects/[slug]/page.tsx` |
 | Types | `src/lib/types.ts` |
-| Tokens (light + dark, status colors) | `src/app/globals.css` |
-| Components | `src/components/` (`boxes.tsx`, `project-row.tsx`, `demo-video.tsx`, `stage-track.tsx`, `site-chrome.tsx`) |
+| Tokens (dark only, status colors) and motion | `src/app/globals.css` |
+| Components | `src/components/` (`boxes.tsx`, `project-card.tsx`, `project-section.tsx`, `section-heading.tsx`, `scroll-progress.tsx`, `demo-video.tsx`, `stage-track.tsx`, `site-chrome.tsx`) |
 | Live GitHub data | `src/lib/github.ts` |
 | Webhook endpoint | `src/app/api/revalidate/route.ts` |
 | Fonts (self-hosted, SIL OFL) | `src/app/fonts/` |
@@ -53,40 +55,46 @@ Fonts are self-hosted on purpose: builds must never depend on Google Fonts.
 There is a matching design system artifact in claude.ai called **ak system**. This file and
 `globals.css` are the source of truth for code.
 
-**Feel:** quiet, precise, cool-toned. Blue-black ink on bench gray. One accent (raspberry)
+**Feel:** quiet, precise, cool-toned. Light ink on blue-black. Dark only, for everyone. One accent (raspberry)
 used sparingly. No shadows, no gradients, no decorative icons, no emoji.
 
-**Palette (Summer light, chosen via a color analysis):**
+**Palette (dark only since 2026-12-31; there is no light theme):**
 
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| paper | #edf0f3 | #0b111b | page background |
-| paper-raised | #f8f9fb | #131b27 | hover fill on project rows |
-| line | #d5dae0 | #222c3a | hairlines |
-| line-strong | #7d8692 | #5f6b7b | control borders, link underlines |
-| ink | #0e1726 | #e8edf3 | primary text, primary button, stack chips |
-| ink-muted | #4e5968 | #9aa6b5 | secondary text |
-| signal | #d81b60 | #ff5c8f | raspberry accent: progress bar fill, button hover |
-| on-signal | #ffffff | #0b111b | text on signal |
-| signal-ink | #a8124c | #ff8fb1 | link hover, focus ring |
-| ok | #177345 | #4cc68a | availability dot + text |
+| Token | Value | Use |
+| --- | --- | --- |
+| paper | #0b111b | page background |
+| paper-raised | #131b27 | project boxes |
+| line | #222c3a | hairlines, box borders |
+| line-strong | #5f6b7b | control borders, link underlines |
+| ink | #e8edf3 | primary text, primary button, stack chips |
+| ink-muted | #9aa6b5 | secondary text |
+| signal | #ff5c8f | raspberry accent: progress bar, step circles, hover |
+| on-signal | #0b111b | text on signal |
+| signal-ink | #ff8fb1 | link hover, focus ring |
+| ok | #4cc68a | availability dot + text |
+
+Section headings fill with a softer mix (55% signal, 45% ink): Alvin found full raspberry too
+punchy on words.
 
 **Status colors: "Calm spectrum".** One meaning per color; the word always carries the
 meaning too.
 
-| State | Light bg / text | Dark bg / text | Used for |
-| --- | --- | --- | --- |
-| active | #fbe3ec / #a8124c | #3a0f1f / #ff8fb1 | Building, In progress, Capture prep, current stage |
-| partial | #e1eaf8 / #1d4f9e | #14284a / #9cc0ff | Tested on fixture (partly proven) |
-| waiting | #e3e7ec / #3d4756 | #222c3a / #b4bfcc | Built, awaiting capture / blocked |
-| done | #ddf0e4 / #12603a | #0f3220 / #7fdca6 | Complete |
+| State | Bg / text | Used for |
+| --- | --- | --- |
+| active | #3a0f1f / #ff8fb1 | Building, In progress, Capture prep, current stage |
+| partial | #14284a / #9cc0ff | Tested on fixture (partly proven) |
+| waiting | #222c3a / #b4bfcc | Built, awaiting capture / blocked |
+| done | #0f3220 / #7fdca6 | Complete, Demo built |
 
-All pairs pass WCAG AA in both themes. Keep it that way when adding colors.
+All pairs pass WCAG AA. Keep it that way when adding colors.
 
-**Boxes:** three kinds, never mixed up.
-- **StackChip:** tools. Always dark (`bg-ink text-paper`), never colored.
-- **StatusBox:** where work stands. Always tinted with the Calm spectrum, never dark.
-- No other boxes. Section layouts use hairlines and whitespace, not cards.
+**Boxes:** never mixed up.
+- **StackChip:** tools. Always `bg-ink text-paper`, never colored.
+- **StatusBox:** where work stands. Always tinted with the Calm spectrum.
+- **Project box:** `paper-raised` with a `line` border, raspberry border on hover. Used for the
+  projects on the home page and the previous/next links. Text only, no pictures.
+- No other boxes. Section layouts use hairlines and whitespace. Nav, GitHub and Devpost links are
+  plain text (with a logo for the last two), not boxes.
 
 **Type:** Schibsted Grotesk only (400/500/600). Hero name 72px (clamps down to 44px),
 0.95 leading, -0.035em tracking. Section headings 28/34 semibold. Project names 20/28
@@ -96,19 +104,18 @@ semibold. Body 16/26, hero line 18/30. Paragraphs max 640px wide. Left-aligned e
 Sections separated by 96px with a `line` hairline halfway (`sectionDivide` in
 `site-chrome.tsx`). Must work at 360px wide with no horizontal scroll.
 
-**Motion:** minimal, 120 to 160ms. Color/background transitions on hover, plus three
-movements and nothing more:
-- Project rows on hover or keyboard focus: `paper-raised` fill, a 1px raspberry outline,
-  and a 3px raspberry bar that grows down the left edge.
-- Press feedback: buttons dip to 98% and linked rows to 99% while pressed.
-- The Resume button's border turns raspberry on hover.
-- Rise (`ak-rise` in `globals.css`): content fades in from 12px below. The hero
-  (`.ak-intro`) does it once on load, staggered 60ms. Headings, rows, stage cards and the
-  contact block (`.ak-reveal`) do it as they scroll into view (CSS scroll timeline, no JS;
-  unsupported browsers just show the content). Keep it subtle: no bigger offsets, no
-  bounce, no sideways motion.
-Transforms use `motion-safe:` (or sit inside a `prefers-reduced-motion: no-preference`
-block), so reduced motion turns them off (colors still change).
+**Motion:** tied to the scroll position, so it plays backwards on the way up. CSS scroll timelines,
+plus `ScrollProgress` (JS), which sets `--fill` from 0 to 1 on every `data-fill` section.
+- Page intros fade in on load (`ak-intro`). Content rises 56px as it scrolls in (`ak-reveal`).
+- Home hero (`ak-hero`) fills the first screen, then holds still and fades while the projects
+  slide up over it. "What I'm building" must not show before scrolling.
+- Section headings stay pinned and fill left to right; one finishes before the next starts.
+- Thin progress bar on the right edge.
+- Project pages: on finished projects the "How it works" circles and lines fill in order; skill
+  chips slide in from the right one by one (`ak-slide`).
+- Hover: 120 to 160ms color changes. Buttons dip to 98% while pressed.
+Movement sits inside `prefers-reduced-motion: no-preference`; browsers without scroll timelines
+just show the content. The pages are at their limit: don't add more motion.
 
 **Removed on purpose (do not reintroduce):**
 - The "detection frame" (raspberry corner brackets plus a mono readout label around the
@@ -135,19 +142,20 @@ block), so reduced motion turns them off (colors still change).
 
 ## Current page content
 
-Order: nav, hero, What I'm building, Where VSCS is now, Get in touch, footer.
+Home order: nav, hero, What I'm building, Where VSCS is now, Get in touch, footer.
 
-- **Nav:** AK · Work · Contact · Resume ↗
-- **Hero:** "Alvin Kalaivannan". Line: "Computer Engineering at UofT. Building CV and ML
+- **Nav:** Work, Contact, Resume ↗, in button type, in the top right corner. No AK mark.
+- **Hero:** "Alvin Kalaivannan" with his headshot (`public/alvin.jpg`, `site.photo`) in a circle on
+  the right, sized in em so it scales with the name. Line: "Computer Engineering at UofT. Building CV and ML
   systems that flag risk before it turns into damage." Buttons: Email me, Resume ↗.
   Availability: "Open to summer 2027 internships".
-- **Projects** (newest first; status box next to the name):
+- **Projects** (boxes, two large then three small; each opens `/projects/[slug]`):
   - VSCS (Vehicle Scanning Collision System), Building, 2026: "Segments a scanned vehicle
     into its parts and scores collision risk for each one." Python, PyTorch, OpenCV.
   - Overstride, Demo built (done), 2026: "Measures running joint angles from video
     within 3.4° of motion capture." Python, PyTorch, AthleticsPose, MoVi, Google Colab.
-    The offline demo is built; its 4-minute video (YouTube `5af0mqYFZwc`) plays inside the
-    row from a "Watch demo" button (`demoVideoId` in `projects.ts`). Nothing loads from
+    The offline demo is built; its 4-minute video (YouTube `5af0mqYFZwc`) plays on its
+    project page from a "Watch demo" button (`demoVideoId` in `projects.ts`). Nothing loads from
     YouTube until it's clicked. Live streaming is deferred, so not "Complete". Injury-risk
     screening was ruled out (failed all 60 pre-registered tests), so no injury-detection
     or AUC claims on the site.
@@ -156,7 +164,8 @@ Order: nav, hero, What I'm building, Where VSCS is now, Get in touch, footer.
     Gemini 2.5 Flash, ElevenLabs.
   - Grabby, Complete, 2025: "Counts push-ups by webcam and spends them on a robotic
     pointer." Award: 4th of 60+ teams, Scrapyard Hacks Toronto. Python, OpenCV, MediaPipe,
-    Arduino, C++. No public repo, so no link.
+    Arduino, C++. Repo is a teammate's (github.com/RyanRoyc/Grabby); Alvin chose to link it.
+    No Devpost page found.
   - Konnect, Complete, 2025: "Android app that notifies nearby users so they can meet up."
     Award: Best Pitch, United Hacks V5. Kotlin, Java, Android, Supabase.
 - **Where VSCS is now:** "Four stages, built on a scan of a real vehicle and public driving
@@ -167,9 +176,23 @@ Order: nav, hero, What I'm building, Where VSCS is now, Get in touch, footer.
 - **Get in touch:** "I'm looking for CV and ML internships for summer 2027. Email is the
   fastest way to reach me." Links: alvin.kalaivannan@mail.utoronto.ca (matches the
   resume; also the hero's Email me button), GitHub ↗
-  (github.com/AlvinKalaivannan), LinkedIn ↗ (linkedin.com/in/alvinkalaivannan), with
-  GitHub and LinkedIn icons from react-icons (Font Awesome brands).
+  (github.com/AlvinKalaivannan), LinkedIn ↗ (linkedin.com/in/alvinkalaivannan), Devpost ↗
+  (devpost.com/AlvinKalaivannan), with logos from react-icons.
 - **Footer:** "Alvin Kalaivannan, 2026" and "Built with Next.js and a design system of my own."
+
+## Project pages
+
+One template for every project. Order: header (GitHub and Devpost links; demo video or 16:9 picture
+beside it), three quick facts (takes in, gives back, one more), Overview, How it works, Results,
+Challenges, Limits and what's next, Photos, Skills and tools, previous/next project. Sections
+without content are skipped.
+- To add a project: an entry in `projects.ts` plus one with the same slug in `project-pages.ts`.
+- `image` in `projects.ts` is the header picture (and the video thumbnail). Only Overstride and
+  BananaMOV have one so far.
+- A step named after one of the project's stages shows that stage's live status (VSCS).
+- Photos: strip metadata, resize, and check with anyone recognizable before using them.
+- Numbers come from the project's own README or results. Konnect's text rests on the resume and the
+  United Hacks V5 recap.
 
 ## Auto-updating project data
 
@@ -199,21 +222,21 @@ the site until they run on real data.
 ## Deployment
 
 - Vercel project `site-vl7g` (team AK), Git-connected: every push to `main` deploys.
-- Live at https://alvinkalaivannan.vercel.app (also https://site-vl7g.vercel.app).
+- Live at https://alvinkalaivannan.dev (www forwards to it). https://alvinkalaivannan.vercel.app
+  still works and must not redirect: the resume and the VSCS webhook use it.
+- The domain is registered at Name.com until 2027-07-10. DNS there: A records 216.198.79.1 and
+  64.29.17.1, and a `www` CNAME to 1342ee1e4e1492c1.vercel-dns-017.com.
 - `REVALIDATE_SECRET` is set for Production. The VSCS push webhook points at
   `https://alvinkalaivannan.vercel.app/api/revalidate` and delivers successfully.
 - VSCS has `site.json` and the CLAUDE.md "Website status" section on `main`.
 
 ## Open items
 
-- Custom domain: alvinkalaivannan.com isn't bought yet (about $11.25 USD/yr through
-  Vercel). It's already attached to `site-vl7g`; after buying, point its nameservers at
-  `ns1.vercel-dns.com` / `ns2.vercel-dns.com` (automatic if bought through Vercel) and
-  change the VSCS webhook URL to `https://alvinkalaivannan.com/api/revalidate`.
 - Resume: `public/resume.pdf` updated 2026-12-30: Crackd is back on it, Konnect is left
   off on purpose, graduation Apr. 2031 (still ADR bullets, UofT email, site link, phone number left out on purpose).
-  Its header links alvinkalaivannan.vercel.app; switch to .com
-  once the domain is bought.
+  Its header links alvinkalaivannan.vercel.app; switch it to
+  alvinkalaivannan.dev when the resume is next updated.
+- Header pictures for VSCS, Grabby and Konnect; a shot of BananaMOV's Studio page.
 - Apiary AI was removed from the site on 2026-11-18: discontinued (goals moved to CV) and
   off the resume. Don't re-add it or show a "Discontinued" status.
 - Optional: `GITHUB_TOKEN` in Vercel to raise the GitHub API rate limit.
@@ -221,5 +244,5 @@ the site until they run on real data.
 
 ## Checks before every commit
 
-`npm run lint` and `npm run build` must pass. Look at the page at 1280px and 390px wide, in
-light and dark mode. No horizontal scroll, visible keyboard focus, contrast intact.
+`npm run lint` and `npm run build` must pass. Look at the home page and a project page at
+1280px and 390px wide, scrolled top to bottom. No horizontal scroll, visible keyboard focus, contrast intact.

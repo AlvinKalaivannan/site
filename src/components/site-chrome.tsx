@@ -1,42 +1,63 @@
+import Image from "next/image";
+import Link from "next/link";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { SiDevpost } from "react-icons/si";
+import { PinnedHeading } from "@/components/section-heading";
 import { site } from "@/content/projects";
 
 const container = "mx-auto max-w-[1080px] px-4 md:px-12";
 
+const button =
+  "inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medium no-underline transition-[color,background-color,box-shadow,transform] duration-[120ms] motion-safe:active:scale-[0.98]";
+
+/** Same type as the buttons, without the box. */
+const navLink =
+  "inline-flex min-h-11 items-center text-sm font-medium text-ink no-underline transition-colors duration-[160ms] hover:text-signal";
+
 export function SiteNav() {
   return (
     <nav aria-label="Main" className="border-b border-line">
-      <div className={`${container} flex h-16 items-center justify-between gap-6`}>
-        <a href="#top" className="text-lg leading-none font-semibold tracking-[-0.03em] text-ink no-underline">
-          AK
+      {/* Full width, so Resume sits in the corner of the screen. */}
+      <div className="flex h-16 items-center justify-end gap-6 px-4 md:gap-8 md:px-6">
+        <Link href="/#work" className={navLink}>Work</Link>
+        <Link href="/#contact" className={navLink}>Contact</Link>
+        <a href={site.resume} className={navLink} target="_blank" rel="noreferrer">
+          Resume ↗
         </a>
-        <div className="flex gap-6 text-sm leading-[22px]">
-          <a href="#work" className="font-medium text-ink no-underline">Work</a>
-          <a href="#contact" className="text-ink-muted no-underline transition-colors duration-[160ms] hover:text-ink">Contact</a>
-          <a href={site.resume} className="text-ink-muted no-underline transition-colors duration-[160ms] hover:text-ink" target="_blank" rel="noreferrer">
-            Resume ↗
-          </a>
-        </div>
       </div>
     </nav>
   );
 }
 
-const button =
-  "inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medium no-underline transition-[color,background-color,box-shadow,transform] duration-[120ms] motion-safe:active:scale-[0.98]";
+const outlineButton = `${button} text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-paper-raised hover:shadow-[inset_0_0_0_1px_var(--signal)]`;
 
 export function Hero() {
   return (
-    <section aria-label="Intro" className="ak-intro pt-24">
-      <h1 className="m-0 text-[clamp(44px,8vw,72px)] leading-[0.95] font-semibold tracking-[-0.035em]">{site.name}</h1>
-      <p className="mt-6 max-w-[640px] text-lg leading-[30px] text-ink-muted">{site.line}</p>
-      <div className="mt-8 flex flex-wrap items-center gap-4">
+    // The title's font size is set on the section so the photo can be sized in em and scale with it.
+    // From tablet up the photo spans every row of text, so it never adds space of its own;
+    // on desktop it's taller than the text and grows upward past the name.
+    <section
+      aria-label="Intro"
+      className="ak-intro grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 text-[clamp(36px,11vw,44px)] md:gap-x-10 md:text-[clamp(44px,8vw,72px)] lg:grid-cols-[minmax(0,640px)_auto] lg:gap-x-16"
+    >
+      <h1 className="m-0 min-w-0 self-center leading-[0.95] font-semibold tracking-[-0.035em]">{site.name}</h1>
+      <div className="relative size-[2.2em] self-center overflow-hidden rounded-full border border-line-strong bg-paper-raised md:row-span-3 md:size-[2.8em] md:self-start lg:-mt-10 lg:mb-3 lg:size-[3.5em] lg:self-end">
+        {site.photo ? (
+          <Image src={site.photo} alt={site.name} fill preload sizes="252px" className="object-cover" />
+        ) : (
+          <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-[0.7em] font-semibold tracking-[-0.03em] text-ink-muted">
+            AK
+          </span>
+        )}
+      </div>
+      <p className="col-span-2 mt-6 max-w-[640px] text-lg leading-[30px] text-ink-muted md:col-span-1">{site.line}</p>
+      <div className="col-span-2 mt-8 flex flex-wrap items-center gap-4 text-base md:col-span-1">
         <a href={`mailto:${site.email}`} className={`${button} bg-ink text-paper hover:bg-signal hover:text-on-signal`}>
           Email me
         </a>
         <a
           href={site.resume}
-          className={`${button} text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-paper-raised hover:shadow-[inset_0_0_0_1px_var(--signal)]`}
+          className={outlineButton}
           target="_blank"
           rel="noreferrer"
         >
@@ -51,27 +72,34 @@ export function Hero() {
   );
 }
 
-const link =
+/** Underlined link with room for a logo in front. */
+export const iconLink =
   "inline-flex items-center gap-2 text-ink underline decoration-line-strong underline-offset-4 transition-colors duration-[160ms] hover:text-signal-ink hover:decoration-current";
 
-/** Hairline between sections: 48px above, 48px below, 96px apart overall. */
-export const sectionDivide = "mt-12 border-t border-line pt-12";
+/** Hairline between sections: 48px above, and 48px below once the heading's own 12px is added. */
+export const sectionDivide = "mt-12 border-t border-line pt-9";
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-h" className={`${sectionDivide} pb-24`}>
-      <h2 id="contact-h" className="ak-reveal mb-4 text-[28px] leading-[34px] font-semibold tracking-[-0.02em]">Get in touch</h2>
+    <section id="contact" aria-labelledby="contact-h" data-fill className={`${sectionDivide} pb-24`}>
+      <PinnedHeading id="contact-h" className="mb-1">Get in touch</PinnedHeading>
       <p className="ak-reveal mb-6 max-w-[640px] text-base leading-[26px] text-ink-muted">{site.contactLine}</p>
       <div className="ak-reveal flex flex-wrap gap-6 text-base leading-[26px]">
-        <a href={`mailto:${site.email}`} className={link}>{site.email}</a>
-        <a href={site.github} className={link} target="_blank" rel="noreferrer">
+        <a href={`mailto:${site.email}`} className={iconLink}>{site.email}</a>
+        <a href={site.github} className={iconLink} target="_blank" rel="noreferrer">
           <FaGithub aria-hidden="true" className="size-4" />
           GitHub ↗
         </a>
-        <a href={site.linkedin} className={link} target="_blank" rel="noreferrer">
+        <a href={site.linkedin} className={iconLink} target="_blank" rel="noreferrer">
           <FaLinkedin aria-hidden="true" className="size-4" />
           LinkedIn ↗
         </a>
+        {site.devpost && (
+          <a href={site.devpost} className={iconLink} target="_blank" rel="noreferrer">
+            <SiDevpost aria-hidden="true" className="size-4" />
+            Devpost ↗
+          </a>
+        )}
       </div>
     </section>
   );

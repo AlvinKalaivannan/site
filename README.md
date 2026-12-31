@@ -1,4 +1,4 @@
-# alvinkalaivannan.com
+# alvinkalaivannan.dev
 
 Personal site built on the **ak system** design system. Next.js 16 (App Router, Cache
 Components), Tailwind CSS 4, TypeScript.
