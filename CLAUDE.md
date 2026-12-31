@@ -223,7 +223,7 @@ the site until they run on real data.
 
 - Vercel project `site-vl7g` (team AK), Git-connected: every push to `main` deploys.
 - Live at https://alvinkalaivannan.dev (www forwards to it). https://alvinkalaivannan.vercel.app
-  still works and must not redirect: the resume and the VSCS webhook use it.
+  still works and must not redirect: older copies of the resume and the VSCS webhook use it.
 - The domain is registered at Name.com until 2027-07-10. DNS there: A records 216.198.79.1 and
   64.29.17.1, and a `www` CNAME to 1342ee1e4e1492c1.vercel-dns-017.com.
 - `REVALIDATE_SECRET` is set for Production. The VSCS push webhook points at
@@ -234,8 +234,7 @@ the site until they run on real data.
 
 - Resume: `public/resume.pdf` updated 2026-12-30: Crackd is back on it, Konnect is left
   off on purpose, graduation Apr. 2031 (still ADR bullets, UofT email, site link, phone number left out on purpose).
-  Its header links alvinkalaivannan.vercel.app; switch it to
-  alvinkalaivannan.dev when the resume is next updated.
+  Its header links alvinkalaivannan.dev; keep that when replacing the PDF.
 - Header pictures for VSCS, Grabby and Konnect; a shot of BananaMOV's Studio page.
 - Apiary AI was removed from the site on 2026-11-18: discontinued (goals moved to CV) and
   off the resume. Don't re-add it or show a "Discontinued" status.
