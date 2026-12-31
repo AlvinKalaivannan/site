@@ -178,7 +178,7 @@ Home order: nav, hero, What I'm building, Where VSCS is now, Get in touch, foote
   resume; also the hero's Email me button), GitHub ↗
   (github.com/AlvinKalaivannan), LinkedIn ↗ (linkedin.com/in/alvinkalaivannan), Devpost ↗
   (devpost.com/AlvinKalaivannan), with logos from react-icons.
-- **Footer:** "Alvin Kalaivannan, 2026" and "Built with Next.js and a design system of my own."
+- **Footer:** "Alvin Kalaivannan, 2026". Nothing else (Alvin removed the "Built with" line).
 
 ## Project pages
 

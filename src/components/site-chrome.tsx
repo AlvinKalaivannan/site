@@ -108,9 +108,8 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className={`${container} flex flex-wrap justify-between gap-4 py-6 text-sm leading-[22px] text-ink-muted`}>
+      <div className={`${container} py-6 text-sm leading-[22px] text-ink-muted`}>
         <span>{site.name}, 2026</span>
-        <span>Built with Next.js and a design system of my own.</span>
       </div>
     </footer>
   );
